@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "peyro-summarizer-plugin"
+version = "0.1.0"
+description = "An AI powered document summarization"
+authors = [
+    { name = "Jarvis", email = "jarviskrost2000@gmail.com" }
+]
+requires-python = ">=3.9"
+dependencies = [
+    pyMupdf
+    unstructured
+    transformers
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "ruff",
+]
+
+[project.scripts]
+my-plugin = "peyro-summarizer.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
