@@ -5,27 +5,31 @@ from inference import summarize
 import json, os
 
 async def summarizer(path):
-    os.makedirs(FOLDER, exist_ok=True)
-    filename = os.path.basename(path)
-    p = f"{FOLDER}/{SUMMARY}.jsonl"
     try:
+        os.makedirs(FOLDER, exist_ok=True)
+        filename = os.path.basename(path)
+        p = f"{FOLDER}/{SUMMARY}.jsonl"
         await chunk(path)
         await summarize()
-    except Exception as e:
-        return{"message":"Couldn't load model or chunk the file",
-            "success": False, "path": None}
-    try:
+        
         with open(p, "r") as f:
             blob = json.load(f)
-    except Exception as e:
-        return{"message":"Couldn't load summary",
-            "success": False, "path": None}
-    try:
+            
         pdf = Create_PDF()
-        for d in blob["summary"]:
+        for d in blob:
             pdf.await add_section(title=d["title"], body=d["body"])
         output_path = pdf.await save(filename)
-    except Exception as e:
         return{"success": True,
             "path": output_path, "message": "successful"}
-    
+                
+    except FileNotFoundError:
+        return{"success": False, "path": None, 
+            "message": "File not found"}
+                
+    except Exception as e:
+        return{"success": False, "path": None, 
+            "message": "An error occurred while summarizing:{e}"+e}
+                
+    finally:
+        os.remove(p)
+        os.remove(f"{FOLDER}/{CHUNK}.jsonl")
