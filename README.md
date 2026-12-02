@@ -2,6 +2,7 @@ This is summarization plugin design around abstractive
 summarization using T5 model.
 
 Usage:
+    # python
     import asyncio
     from peyro-summarizer.run import summarizer
     
