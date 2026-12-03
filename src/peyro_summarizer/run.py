@@ -13,12 +13,13 @@ async def summarizer(path):
         await summarize()
         
         with open(p, "r") as f:
-            blob = json.load(f)
+            for line in f:
+                blob = json.loads(line)
             
         pdf = Create_PDF()
         for d in blob:
-            pdf.await add_section(title=d["title"], body=d["body"])
-        output_path = pdf.await save(filename)
+            pdf.add_section(title=d["title"], body=d["body"])
+        output_path = pdf.save(filename)
         return{"success": True,
             "path": output_path, "message": "successful"}
                 

@@ -10,7 +10,7 @@ async def chunk(path):
         text = page.get_text()
         elements = partition_text(text)
         chunks = chunk_by_title(elements, max_characters=2000)
-        with open(f"{FOLDER}/{CHUNK}.jsonl", "w", encoding="utf-8") as f:
+        with open(f"{FOLDER}/{CHUNK}.jsonl", "a", encoding="utf-8") as f:
             current_title = "Untitled"
             current_text =""
             for chunk in chunks:
