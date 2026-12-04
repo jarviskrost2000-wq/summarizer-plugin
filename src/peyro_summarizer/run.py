@@ -2,7 +2,7 @@ from .pdf_export import Create_PDF
 from .chunk import chunk
 from .config import FOLDER, SUMMARY
 from .inference import summarize
-from models.model_manager import get_model
+from .models.model_manager import get_model
 import json, os
 
 async def summarizer(path):
