@@ -11,7 +11,7 @@ async def summarizer(path):
         filename = os.path.basename(path)
         p = f"{FOLDER}/{SUMMARY}.jsonl"
         await get_model()
-        yield{"message":"Loaded Model", "path": None, "success": None}           }
+        yield{"message":"Loaded Model", "path": None, "success": None}
         await chunk(path)
         await summarize()
         yield{"message":"Finished Summary", "path": None, "success": None}
