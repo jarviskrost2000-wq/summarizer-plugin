@@ -1,0 +1,5 @@
+transformerd
+PyMuPDF
+torch
+unstructured
+sentencepiece
