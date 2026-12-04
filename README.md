@@ -6,7 +6,7 @@ Usage:
 
 
     import asyncio
-    from peyro-summarizer.run import summarizer
+    from peyro_summarizer.run import summarizer
     # "path" is the full path of the document
     result = asyncio.run(summarizer(path))
     # The result format is of the form:
