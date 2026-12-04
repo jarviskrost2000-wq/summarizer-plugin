@@ -11,11 +11,11 @@ authors = [
 ]
 requires-python = ">=3.9"
 dependencies = [
-    "PyMuPDF"
-    "unstructured"
-    "transformers"
-    "sentencepiece"
-    "torch"
+    "PyMuPDF",
+    "unstructured",
+    "transformers",
+    "sentencepiece",
+    "torch",
 ]
 
 [project.optional-dependencies]
