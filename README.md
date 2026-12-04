@@ -60,11 +60,6 @@ is stored on your device
 path key contains the path where it's stored on
 your device
 
-### Example
-
-```python
-<A_REAL_WORKING_EXAMPLE>
-```
 
 ## Development
 
