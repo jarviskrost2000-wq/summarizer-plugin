@@ -15,7 +15,7 @@ AI-powered document summarization plugin. It uses the `google/flan-t5-small` mod
 
 ## Installation
 
-Run on yoyr terminal
+Run on your terminal
 
 ```bash
 pip install peyro_summarizer
