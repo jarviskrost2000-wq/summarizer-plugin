@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "peyro_summarizer_plugin"
-version = "0.1.0"
+version = "0.1.1"
 description = "An AI powered document summarization"
 authors = [
     { name = "Jarvis", email = "jarviskrost2000@gmail.com" }

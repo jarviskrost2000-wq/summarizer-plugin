@@ -10,10 +10,11 @@ model.eval()
 async def summarize():
     chunk_path = f"{FOLDER}/{CHUNK}.jsonl"
     summary_path = f"{FOLDER}/{SUMMARY}.jsonl"
+    blobs = []
     with open(chunk_path, "r") as f:
         for line in f:
-            blob = json.loads(line)
-    for b in blob:
+            blobs.append(json.loads(line))
+    for b in blobs:
         inputs = tokenizer(b["text"], return_tensors="pt", truncation=True, max_length=512)
         with torch.no_grad():
             output_ids = model.generate(**inputs, max_new_tokens=100)

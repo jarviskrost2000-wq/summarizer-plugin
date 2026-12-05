@@ -1,12 +1,12 @@
 # Peyro Summarizer Plugin
 
-AI-powered document summarization plugin for <HOST_APP_NAME>. It uses the `google/flan-t5-small` model through Hugging Face Transformers.
+AI-powered document summarization plugin. It uses the `google/flan-t5-small` model through Hugging Face Transformers.
 
 ## Features
 
 - Summarizes documents using a local Flan-T5 model
 - Distributed as a prebuilt Python wheel (`.whl`) through GitHub Releases
-- Takes in path of type Path
+- Takes in path of type string
 
 ## Requirements
 
@@ -15,19 +15,17 @@ AI-powered document summarization plugin for <HOST_APP_NAME>. It uses the `googl
 
 ## Installation
 
-Add the wheel URL from the [Releases page](https://github.com/jarviskrost2000-wq/summarizer-plugin/releases) to your host app's `requirements.txt`:
-
-```text
-peyro-summarizer-plugin @ https://github.com/jarviskrost2000-wq/summarizer-plugin/releases/download/v0.1.0/peyro_summarizer_plugin-0.1.0-py3-none-any.whl
-```
-
-Then install:
+Run on yoyr terminal
 
 ```bash
-pip install -r requirements.txt
+pip install peyro_summarizer
 ```
 
-To upgrade, change the version in the URL (both the tag and the filename) and run the install again.
+To upgrade
+
+```bash
+pip install --upgrade peyro_summarizer
+```
 
 ## First run
 
@@ -37,11 +35,13 @@ The first time the plugin loads, it downloads the `google/flan-t5-small` model f
 
 ```python
 from peyro_summarizer.run import summarizer
+import asyncio
 
-plugin = summarizer(path)
-result = plugi.get("path)
-print(result)
-#prints the path
+plugin = asyncio.run(summarizer(path))
+if plugin["success"]:
+    result = plugin.get("path)
+    print(result)
+#prints the path of where the summary is stored
 ```
 
 ### Input
@@ -78,22 +78,16 @@ The dev extras include `pytest` and `ruff`.
 Builds run on GitHub Actions:
 
 - **Push to `dev`:** builds the wheel, runs a smoke test (installs it in a clean environment and imports it), and uploads it as a workflow artifact.
-- **Push a tag like `v0.1.0`:** does the same, and also publishes the wheel to a GitHub Release.
+- **Push a tag like `v*.*.*v`:** does the same, and also publishes the package to a GitHub Release.
 
 To release a new version:
 
 ```bash
 # 1. Update `version` in pyproject.toml
 # 2. Commit, then tag and push
-git tag v0.1.1
-git push origin v0.1.1
-```
-
-You can also build locally:
-
-```bash
-python -m pip install build
-python -m build --wheel
+# 3. Versions must be cross checked before push to prevent overwrite
+git tag v*.*.*
+git push origin v*.*.*
 ```
 
 ## Project structure

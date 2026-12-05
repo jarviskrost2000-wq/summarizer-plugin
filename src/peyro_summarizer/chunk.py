@@ -22,4 +22,4 @@ async def chunk(path):
                 else:
                     current_text += " " + chunk.text.strip()
             if current_text.strip():
-                f.write(json.dumps({"title": current_title, "text": current_text.strip()}, ensure_ascii=Fasle) + "\n")
+                f.write(json.dumps({"title": current_title, "text": current_text.strip()}, ensure_ascii=False) + "\n")
