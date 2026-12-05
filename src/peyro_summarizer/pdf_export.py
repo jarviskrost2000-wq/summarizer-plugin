@@ -10,7 +10,7 @@ class Create_PDF:
     def add_section(self, title, body):
         self.page.insert_text((70, self.y), title, fontsize=20, color=(0,0,0))
         self.y += 30
-        self.page.insert_text((70, y), body, fontsize=12)
+        self.page.insert_text((70, self.y), body, fontsize=12)
         self.y += 60 
         
     def save(self, filename):

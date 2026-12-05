@@ -16,9 +16,10 @@ async def summarizer(path):
         await summarize()
         yield{"message":"Finished Summary", "path": None, "success": None}
         
+        blob = []
         with open(p, "r") as f:
             for line in f:
-                blob = json.loads(line)
+                blob.append(json.loads(line))
             
         pdf = Create_PDF()
         for d in blob:
@@ -34,7 +35,7 @@ async def summarizer(path):
                 
     except Exception as e:
         yield{"success": False, "path": None, 
-            "message": "An error occurred while summarizing:{e}"+e}
+            "message": f"An error occurred while summarizing:{e}"}
                 
     finally:
         os.remove(p)
